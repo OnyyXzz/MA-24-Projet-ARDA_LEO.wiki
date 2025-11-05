@@ -14,4 +14,16 @@ Ce projet nous permet de combiner la logique du jeu avec la conception d’une i
 * Affichage visuel des cartes, du score et du solde du joueur.
 * Historique simple des parties (optionnel), avec nombre de victoires, défaites et égalités.
 
+# Scénario d’utilisation
+L’utilisateur lance l’application et voit une fenêtre Tkinter avec un design simple et clair.
+Il commence avec un certain solde et peut définir sa mise avant chaque partie.
+En cliquant sur le bouton “Tirer”, il reçoit une nouvelle carte ; en cliquant sur “Rester”, le tour passe au croupier.
+Le jeu affiche ensuite le résultat (victoire, défaite ou égalité) et met à jour le solde.
+L’utilisateur peut ensuite choisir de rejouer ou de quitter l’application.
 
+## Exemple de déroulement :
+1. L’utilisateur ouvre le jeu et saisit sa mise.
+1. Les cartes sont affichées à l’écran : deux pour le joueur, une visible pour le croupier.
+1. Le joueur choisit “Tirer” ou “Rester”.
+1. Le croupier joue automatiquement.
+1. Le résultat s’affiche (avec mise à jour du solde).
