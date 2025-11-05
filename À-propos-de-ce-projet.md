@@ -5,7 +5,7 @@ Ce projet nous permet de combiner la logique du jeu avec la conception d’une i
 
 ## Fonctionnalités
 ### Le jeu comportera les fonctionnalités suivantes :
-* Distribution automatique des cartes entre le joueur et le croupier.
+* Distribution automatique des cartes entre les joueurs et le croupier.
 * Système de mise : le joueur dispose d’un solde initial et choisit le montant à parier à chaque partie.
 * Interface graphique intuitive avec boutons pour les actions principales (Tirer / Rester / Rejouer).
 * Comportement automatique du croupier : il tire des cartes jusqu’à atteindre 17 points ou plus.
