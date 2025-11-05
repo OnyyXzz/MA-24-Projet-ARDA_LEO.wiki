@@ -22,6 +22,7 @@ Chaque joueur saisit sa mise de départ, puis le jeu distribue deux cartes à ch
 Les joueurs jouent à tour de rôle :
 * Le Joueur 1 choisit de Tirer ou Rester.
 * Ensuite, le Joueur 2 fait de même.
+
 Une fois que les deux joueurs ont terminé, le croupier (ordinateur) révèle sa carte cachée et tire automatiquement jusqu’à atteindre 17 points ou plus.
 Le jeu affiche alors les résultats :
 * Le score de chaque joueur,
