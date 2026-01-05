@@ -1,39 +1,64 @@
-# Bienvenue à MA-24-Projet-ARDA_LEO wiki!
-## **Objectif Principal**
-L’objectif de notre projet est de développer un jeu de Blackjack multijoueur en Python, avec une interface graphique (GUI) réalisée à l’aide de Tkinter.
-Le jeu permet à deux joueurs de s’affronter contre un croupier contrôlé par l’ordinateur, dans une version fidèle et interactive du célèbre jeu de casino.
-Ce projet vise à combiner la logique du Blackjack avec la conception d’une interface conviviale et dynamique.
+# Projet Blackjack - Documentation (v2.0)
 
-## Fonctionnalités
-### Le jeu comportera les fonctionnalités suivantes :
-* Distribution automatique des cartes entre les deux joueurs et le croupier.
-* Système de mise : chaque joueur dispose d’un solde initial et choisit le montant de sa mise avant chaque partie.
-* Mode multijoueur local : les deux joueurs jouent à tour de rôle sur la même interface.
-* Interface graphique intuitive : boutons pour les actions principales (Tirer, Rester, Rejouer).
-* Croupier automatique (ordinateur) : il tire des cartes jusqu’à atteindre 17 points ou plus, selon les règles traditionnelles.
-* Calcul automatique du score, avec gestion spéciale de l’As (1 ou 11).
-* Détermination du gagnant pour chaque joueur, en comparant leur score avec celui du croupier.
-* Affichage visuel des cartes, des scores et du solde de chaque joueur.
-* Historique simple des parties (optionnel) : nombre de victoires, défaites et égalités pour chaque joueur.
+## Objectif Principal
+L’objectif de ce projet est de développer un jeu de Blackjack multijoueur robuste en Python, utilisant la bibliothèque **Tkinter** pour l'interface graphique. Le jeu permet à deux joueurs de s’affronter contre un croupier (IA), tout en intégrant une gestion avancée des données (persistance des scores, historique des parties et statistiques) et une interface visuelle basée sur des images de cartes réelles.
 
-# Scénario d’utilisation
-Au lancement du programme, une fenêtre Tkinter s’ouvre avec une interface simple et claire.
-Chaque joueur saisit sa mise de départ, puis le jeu distribue deux cartes à chaque joueur et deux au croupier (dont une visible).
-Les joueurs jouent à tour de rôle :
-* Le Joueur 1 choisit de Tirer ou Rester.
-* Ensuite, le Joueur 2 fait de même.
+## Fonctionnalités Principales
 
-Une fois que les deux joueurs ont terminé, le croupier (ordinateur) révèle sa carte cachée et tire automatiquement jusqu’à atteindre 17 points ou plus.
-Le jeu affiche alors les résultats :
-* Le score de chaque joueur,
-* Les gagnants,
-* Et la mise à jour des soldes.
-Les joueurs peuvent ensuite choisir de rejouer une nouvelle partie ou de quitter le jeu.
+### Mécaniques de Jeu
+*   **Mode Multijoueur Local :** Deux joueurs s'affrontent tour à tour contre le croupier sur la même interface.
+*   **Croupier Automatique :** Respecte les règles classiques (tire jusqu'à 17, s'arrête au-delà).
+*   **Système de Mise Avancé :** Gestion du solde des joueurs avec vérification des fonds disponibles.
+*   **Règles du Blackjack :**
+    *   Gestion de la valeur de l'As (1 ou 11).
+    *   Paiement du Blackjack naturel à 3:2.
+    *   Gestion des égalités (Push).
 
-## Exemple de déroulement :
-1. Les deux joueurs entrent leur mise.
-1. Les cartes sont distribuées et affichées à l’écran.
-1. Joueur 1 choisit Tirer ou Rester.
-1. Joueur 2 fait la même chose.
-1. Le croupier joue automatiquement.
-1. Les résultats s’affichent pour les deux joueurs.
+### Interface Graphique (GUI)
+*   **Rendu Visuel :** Affichage des cartes via des fichiers images (`.jpg`) situés dans un dossier `images/`.
+*   **Design Personnalisé :** Thème visuel type "Table de Casino" (Fond vert foncé `#0b3d0b`, accents dorés `#D4AF37`).
+*   **Contrôles Intuitifs :** Boutons dynamiques (Tirer, Rester, Rejouer, Scores, Quitter) qui s'activent/désactivent selon l'état du jeu.
+
+### Gestion des Données (Nouveau v2.0)
+*   **Persistance des Scores :** Sauvegarde automatique ou manuelle des parties dans un fichier JSON (`scores.json`).
+*   **Gestionnaire de Scores (ScoreManager) :**
+    *   Utilisation d'UUID pour garantir l'unicité des enregistrements.
+    *   Suivi des soldes entre les sessions.
+*   **Import / Export :** Possibilité d'exporter l'historique en JSON ou d'importer des parties d'une autre machine.
+*   **Statistiques Détaillées :** Visualisation via un tableau (Treeview) incluant : dates, résultats par joueur, scores et soldes finaux.
+
+## Structure du Projet
+
+Le projet est divisé en plusieurs modules pour assurer une maintenance facile (MVC pattern) :
+
+*   `main.py` : Point d'entrée de l'application. Initialise la boucle principale Tkinter.
+*   `gui.py` : Gère l'interface graphique, le chargement des images, les événements boutons et les fenêtres pop-up (mises, historique).
+*   `blackjack.py` : Contrôleur principal du jeu. Gère le paquet de cartes, la distribution et l'arbitrage des règles.
+*   `player.py` : Modèle représentant un joueur (main, solde, calcul du score).
+*   `dealer.py` : Modèle représentant le croupier (logique spécifique de tirage).
+*   `score_manager.py` : Gère les opérations I/O (Lecture/Écriture JSON), le calcul des statistiques et l'intégrité des données.
+
+## Scénario d’utilisation (Workflow)
+
+1.  **Lancement & Importation :**
+    Au démarrage, l'application demande à l'utilisateur s'il souhaite importer un fichier d'historique existant (`scores.json`). Si oui, les soldes précédents des joueurs sont restaurés.
+
+2.  **Phase de Mise :**
+    Une fenêtre de dialogue s'ouvre. Les deux joueurs saisissent leurs mises respectives. Le système vérifie si les soldes sont suffisants.
+
+3.  **Déroulement de la Manche :**
+    *   Les cartes sont distribuées visuellement.
+    *   **Joueur 1** joue (Tirer ou Rester). S'il dépasse 21, il perd immédiatement (Bust).
+    *   **Joueur 2** joue son tour.
+    *   **Le Croupier** révèle sa carte cachée et joue selon ses règles.
+
+4.  **Résultats & Sauvegarde :**
+    *   Les résultats s'affichent (Gagné, Perdu, Blackjack, Égalité).
+    *   Les soldes sont mis à jour instantanément.
+    *   Une boîte de dialogue propose d'enregistrer les scores de cette manche spécifique dans l'historique.
+
+5.  **Consultation des Scores :**
+    À tout moment (entre les manches), les joueurs peuvent cliquer sur "Scores" pour voir l'historique complet, les statistiques de victoires/défaites, et exporter les données.
+
+---
+*Dernière mise à jour : v2.0 - Intégration du ScoreManager et des assets graphiques.*
